@@ -1,0 +1,12 @@
+.:
+total 8
+19144124 -rw-rw-r-- 2 gic-kriya-mustafa gic-kriya-mustafa   24 Nov 14 10:53 forest-draft.txt
+19144123 drwxrwxr-x 2 gic-kriya-mustafa gic-kriya-mustafa 4096 Nov 14 10:55 links
+
+links:
+total 4
+19144125 lrwxrwxrwx 1 gic-kriya-mustafa gic-kriya-mustafa 19 Nov 14 10:55 first.txt -> ../forest-draft.txt
+19144124 -rw-rw-r-- 2 gic-kriya-mustafa gic-kriya-mustafa 24 Nov 14 10:53 hard.txt
+19144126 lrwxrwxrwx 1 gic-kriya-mustafa gic-kriya-mustafa  9 Nov 14 10:53 second.txt -> first.txt
+checkpoint ocean forest
+checkpoint ocean forest
