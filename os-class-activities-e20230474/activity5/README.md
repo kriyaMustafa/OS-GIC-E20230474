@@ -26,7 +26,7 @@ python3 task2_hello/hello_after.py
 
 ![Particle simulation before semaphores](screenshots/task1_before_semaphore.png)
 
-- What error or incorrect behavior appeared: `[TODO: Paste observed error, e.g., Pairs are incorrect / The packaging machine is broken]`
+- What error or incorrect behavior appeared: `Pairs are incorrect (M1-1-P1 + M2-1-P1)` followed by `Pairs are incorrect` (and the program stopped immediately).
 - Why did this happen without semaphore protection: Without `empty_pairs`, `full_pairs`, and `mutex` semaphores, multiple producers appended `P1` and `P2` non-consecutively (mixing pairs across machines) and/or the consumer popped from an empty buffer before a full pair was ready.
 
 ---
@@ -38,8 +38,8 @@ python3 task2_hello/hello_after.py
 - Number of producer machines: `3` (`M1`, `M2`, `M3`)
 - Buffer capacity: `100` particles (`50` particle pairs)
 - Semaphores used: `empty_pairs` (initial `50`), `full_pairs` (initial `0`), `mutex` (initial `1`)
-- Produced pair count shown in screenshot: `[TODO]`
-- Packaged pair count shown in screenshot: `[TODO]`
+- Produced pair count shown in screenshot: `44`
+- Packaged pair count shown in screenshot: `12`
 - Did any error appear during normal operation? `No`
 
 ---
@@ -48,7 +48,7 @@ python3 task2_hello/hello_after.py
 
 ![HELLO before semaphores](screenshots/task2_before_semaphore.png)
 
-- Output before semaphore ordering: `[TODO: e.g., OLHLE]`
+- Output before semaphore ordering: `OLHLE`
 - Why this output can be wrong or unpredictable: Without semaphores, the OS scheduler runs all three threads concurrently in any order, so `O`, `L`, `H`, and `E` interleave unpredictably.
 
 ---
