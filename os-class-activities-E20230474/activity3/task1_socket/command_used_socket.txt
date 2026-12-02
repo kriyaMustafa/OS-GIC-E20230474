@@ -1,0 +1,20 @@
+    printf("  Child Thread ID: %lu\n", pi.dwThreadId);
+
+    printf("Parent: waiting for child (mspaint) to exit...\n");
+    printf(">>> Open Task Manager now and take a screenshot! <<<\n");
+    printf(">>> Then close mspaint to let this program finish. <<<\n");
+
+    WaitForSingleObject(pi.hProcess, INFINITE);
+
+    printf("Parent: child has exited. Cleaning up.\n");
+
+    CloseHandle(pi.hProcess);
+    CloseHandle(pi.hThread);
+
+    return 0;
+}
+EOF
+
+  847  ./forkchild
+  848  ./forkchild > /dev/null & sleep 1 && ps -ef --forest | grep forkchild | grep -v grep
+  849  ./server > result_server.txt 2>&1 & sleep 1 && ./client > result_client.txt 2>&1 && wait

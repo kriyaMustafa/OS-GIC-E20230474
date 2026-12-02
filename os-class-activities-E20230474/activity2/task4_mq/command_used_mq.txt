@@ -1,0 +1,20 @@
+    printf("Receiver: message received from queue '%s'\n", QUEUE_NAME);
+    printf("Receiver: message = \"%s\"\n", buffer);
+
+    mq_close(mq);
+
+    if (mq_unlink(QUEUE_NAME) == -1) {
+        perror("mq_unlink");
+        exit(EXIT_FAILURE);
+    }
+    printf("Receiver: queue unlinked.\n");
+
+    return 0;
+}
+EOF
+
+  825  gcc -o sender sender.c -lrt
+  826  gcc -o receiver receiver.c -lrt
+  827  ./sender
+  828  ./receiver | tee result-mq-ipc.txt
+  829  history | tail -n 20 > command_used_mq.txt
