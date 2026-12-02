@@ -1,0 +1,11 @@
+mv -- "$file1" ../reports/
+mv -- "$OSLAB_WORKSPACE/lab2/incoming/$file2" "$OSLAB_WORKSPACE/lab2/reports/"
+cp -- "reports/$file1" "reports/$file2" "TechCorp/$owner/"
+cp -- "reports/$file1" "TechCorp/$owner/archive/first-original.txt"
+cat "../$owner/$file1"
+cat "$OSLAB_WORKSPACE/lab2/TechCorp/$owner/$file1"
+
+Decision: For step 3, I used relative paths ("reports/$file1", "reports/$file2", "TechCorp/$owner/") because I was already in the lab2 root folder and wanted concise paths. Absolute paths are better in scripts or when your working directory changes unpredictably.
+
+Error: cat: 'reports/sales north.txt': No such file or directory
+Fix: ../../reports/sales north.txt

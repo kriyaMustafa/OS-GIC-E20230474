@@ -1,0 +1,3 @@
+mv -- '../a/b/lost file.txt' found.txt
+cp -- ../../c/found.txt "../../../TechCorp/$third/"
+Count of .. needed to reach TechCorp/: 3
