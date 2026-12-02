@@ -1,0 +1,20 @@
+}
+EOF
+
+  825  gcc -o sender sender.c -lrt
+  826  gcc -o receiver receiver.c -lrt
+  827  ./sender
+  828  ./receiver | tee result-mq-ipc.txt
+  829  history | tail -n 20 > command_used_mq.txt
+  830  cls
+  831  sleare
+  832  clere
+  833  clare
+  834  clera
+  835  claer
+  836  clear
+  837  cd ~/OS-GIC-E20230474/os-class-activities-E20230474/activity2/task1
+  838  gcc -o forkchild forkchild.c
+  839  ./forkchild > result_forkchild.txt 2>&1
+  840  cat result_forkchild.txt
+  841  history | tail -n 20 > command_used_forkchild.txt

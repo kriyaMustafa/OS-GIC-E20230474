@@ -1,0 +1,20 @@
+  544  oslab values lab4
+  545  cat data/events.csv
+  546  grep '^clear,' data/events.csv | tee evidence/selected.txt
+  547  grep '^clear,' data/events.csv | cut -d, -f2 | tee evidence/fields.txt
+  548  grep '^clear,' data/events.csv | wc -l > evidence/normal.txt
+  549  cat evidence/normal.txt
+  550  diff -u data/expected.txt evidence/normal.txt
+  551  ls
+  552  cat delivery.txt
+  553  mkdir -p store/library store/bekery store/cellar
+  554  mv inbox/flour.txt inbox/basket.txt store/library
+  555  mv inbox/ladder.txt inbox/candle.txt store/library
+  556  mv inbox/sugar.txt inbox/stapler.txt store/library
+  557  mkdir -p store/library store/bakery store/cellar
+  558  mv inbox/sugar.txt inbox/stapler.txt store/library
+  559  mv inbox/ladder.txt inbox/candle.txt store/bekery
+  560  mv inbox/ladder.txt inbox/candle.txt store/bakery
+  561  cd ~/practice/processes-easy
+  562  ./client
+  563  cd os-class-activities-e20230474/activity3/task1_socket
