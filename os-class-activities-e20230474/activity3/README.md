@@ -10,7 +10,9 @@
 
 ### Compilation & Execution
 
-![Socket exchange](screenshots/task1_socket_exchange.png)
+![Socket exchange — Server](screenshots/task1_socket_exchange.jpg)
+
+![Socket exchange — Client](screenshots/task1_socket_client.png)
 
 ### Answers
 
@@ -45,7 +47,7 @@
 
 ### Output — Without Mutex (Race Condition)
 
-![Threads output](screenshots/task2_threads_output.png)
+![Threads output](screenshots/task2_threads_output.jpg)
 
 ### Output — With Mutex (Correct)
 
@@ -133,7 +135,11 @@ Main: all tasks completed. Pool shut down.
 ### Linux — `ps -eLf` Output
 
 ```text
-[TODO: Paste task2_threads/result_observe_linux.txt]
+gic-kri+  191566  191205  191566  0    5 17:07 pts/0    00:00:00 ./threads_observe
+gic-kri+  191566  191205  191568  0    5 17:07 pts/0    00:00:00 ./threads_observe
+gic-kri+  191566  191205  191569  0    5 17:07 pts/0    00:00:00 ./threads_observe
+gic-kri+  191566  191205  191571  0    5 17:07 pts/0    00:00:00 ./threads_observe
+gic-kri+  191566  191205  191572  0    5 17:07 pts/0    00:00:00 ./threads_observe
 ```
 
 ### Linux — htop Thread View
@@ -146,10 +152,23 @@ Main: all tasks completed. Pool shut down.
 
 ### Linux — Kernel Threads (commands)
 
-![kernel threads](screenshots/task4_kernel_threads.png)
+![kernel threads](screenshots/task4_kernel_threads.jpg)
 
 ```text
-[TODO: Paste the output of `ps -L -o pid,lwp,nlwp,psr,stat,comm -p <PID>` and `ps --ppid 2 -o pid,ppid,psr,comm | head -15`]
+   PID     LWP NLWP PSR STAT COMMAND
+191566  191566    5   7 Sl   threads_observe
+191566  191568    5   6 Sl   threads_observe
+191566  191569    5   3 Sl   threads_observe
+191566  191571    5   4 Sl   threads_observe
+191566  191572    5   1 Sl   threads_observe
+
+   PID    PPID PSR COMMAND
+     3       2   0 pool_workqueue_release
+     4       2   0 kworker/R-rcu_gp
+     5       2   0 kworker/R-sync_wq
+    14       2   0 ksoftirqd/0
+    15       2   7 rcu_preempt
+    18       2   0 migration/0
 ```
 
 ### Windows — Task Manager
@@ -162,7 +181,7 @@ Main: all tasks completed. Pool shut down.
    > `LWP` stands for **Light Weight Process** — the kernel-level thread ID (TID) that the Linux scheduler assigns to each thread within a process.
 
 2. **/proc/PID/task/ count:**
-   > [TODO: Confirm count = `5` (1 main thread + 4 worker threads) matching `NLWP = 5`.]
+   > Found **5** entries in `/proc/191566/task/` (`191566`, `191568`, `191569`, `191571`, `191572`), which matches the 5 threads in the program (1 main thread + 4 worker threads, `NLWP = 5`).
 
 3. **Extra Java threads:**
    > `java.exe` shows more than 3 threads because the JVM creates internal background threads such as Garbage Collection (GC) threads, JIT compiler threads, Reference Handler, Finalizer, and Signal Dispatcher.
@@ -171,10 +190,10 @@ Main: all tasks completed. Pool shut down.
    > Linux (`ps -eLf`, `ps -L`, `/proc/<PID>/task/`, `htop`) exposes per-thread IDs (`LWP`/`TID`), CPU core (`PSR`), state, and individual thread stacks/stats, whereas Windows Task Manager's Details tab only shows the total `Threads` count per process unless you use `jstack` or Process Explorer.
 
 5. **kthreadd and three kernel threads:**
-   > `kthreadd` is the kernel thread daemon with **PID `2`**, which spawns and parents all other kernel threads. [TODO: List 3 observed kernel threads such as `[ksoftirqd/0]`, `[rcu_sched]`, `[kworker/0:0]`, and note they appear in brackets with no user address space.]
+   > `kthreadd` is the kernel thread daemon with **PID `2`**, which spawns and parents all other kernel threads. Three observed kernel threads (`PPID = 2`) are `ksoftirqd/0` (PID 14), `rcu_preempt` (PID 15), and `migration/0` (PID 18) (plus `kworker/R-rcu_gp`). They have `PPID = 2`, no user address space, and appear in square brackets in `ps -ef`/`htop`.
 
 6. **TID equal to PID, NLWP and cores:**
-   > The **main thread** has `LWP`/`TID` equal to the process `PID`. `NLWP` (Number of Light Weight Processes) is `5` (1 main + 4 workers). [TODO: List the `PSR`/`PROCESSOR` core numbers observed.]
+   > The **main thread** has `LWP`/`TID` equal to the process `PID` (`191566`). `NLWP` (Number of Light Weight Processes) is `5`. The 5 threads ran on CPU cores (`PSR`) **7, 6, 3, 4, and 1**.
 
 7. **`H` and `K` in htop:**
    > `H` toggles **user-space threads** (without it, only one row per process is shown). `K` toggles **kernel threads** (without it, `kthreadd` and all kernel worker threads are hidden).
