@@ -1,0 +1,11 @@
+total 36
+drwxrwxr-x 2 gic-kriya-mustafa gic-kriya-mustafa  4096 Dec  2 16:00 .
+drwxrwxr-x 7 gic-kriya-mustafa gic-kriya-mustafa  4096 Dec  2 15:33 ..
+-rw-rw-r-- 1 gic-kriya-mustafa gic-kriya-mustafa   652 Dec  2 15:35 command_used_forkchild.txt
+-rwxrwxr-x 1 gic-kriya-mustafa gic-kriya-mustafa 16392 Dec  2 16:00 forkchild
+-rw-rw-r-- 1 gic-kriya-mustafa gic-kriya-mustafa  1104 Dec  2 15:33 forkchild.c
+-rw-rw-r-- 1 gic-kriya-mustafa gic-kriya-mustafa     0 Dec  2 16:00 result_forkchild.txt
+Parent process (PID: 180318) — creating child...
+Parent: waiting for child (PID: 180319) to finish...
+Parent: child exited with status 0
+Parent: done.

@@ -1,0 +1,20 @@
+
+
+
+
+
+  808  cd ~/OS-GIC-E20230474/os-class-activities-E20230474/activity2/task1
+  809  gcc -o forkchild forkchild.c
+  810  ./forkchild > result_forkchild.txt 2>&1
+  811  cat result_forkchild.txt
+  812  history | tail -n 20 > command_used_forkchild.txt
+  813  cd ~/OS-GIC-E20230474/os-class-activities-E20230474/activity2/task1
+  814  ./forkchild > result_forkchild.txt 2>&1
+  815  cat result_forkchild.txt
+  816  history | tail -n 20 > command_used_forkchild.txt
+  817  cd ~/OS-GIC-E20230474/os-class-activities-E20230474/activity2/task3_shm
+  818  gcc -o shm-producer shm-producer.c -lrt
+  819  gcc -o shm-consumer shm-consumer.c -lrt
+  820  ./shm-producer
+  821  ./shm-consumer | tee result-shm-ipc.txt
+  822  history | tail -n 20 > command_used_shm.txt
