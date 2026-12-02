@@ -5,7 +5,7 @@
 - **Partner Name:** [TODO: Partner Name]
 - **Partner Student ID:** [TODO: Partner ID]
 - **Server Machine Owner:** [TODO: Kriya Mustafa or Partner Name]
-- **Server IP Address:** [TODO: e.g., 192.168.1.25]
+- **Server IP Address:** `192.168.71.175`
 
 ---
 
@@ -14,8 +14,8 @@
 ![C++ before mutex](screenshots/cpp_before_mutex.png)
 
 - Expected score after 20 total client requests: `20`
-- Actual score: `[TODO]`
-- What happened: Multiple detached client-handler threads read the old value of `shared_score.txt`, slept 200 ms, and overwrote the file with the same incremented value (lost updates due to a race condition).
+- Actual score: `2`
+- What happened: Multiple detached client-handler threads read the old value of `shared_score.txt` (`A_1..A_10` all read `0` and wrote `1`, then `B_1..B_10` all read `1` and wrote `2`), losing 18 of the 20 increments due to a race condition.
 
 ---
 
@@ -24,7 +24,7 @@
 ![C++ after mutex](screenshots/cpp_after_mutex.png)
 
 - Expected score after 20 total client requests: `20`
-- Actual score: `[TODO: 20]`
+- Actual score: `20`
 - What changed after adding mutex: `std::lock_guard<std::mutex> lock(file_mutex)` serialized access to `update_score()`, so each thread read the latest value, updated `shared_score.txt`, and released the lock before the next thread entered.
 
 ---
@@ -34,8 +34,8 @@
 ![Java before synchronized](screenshots/java_before_synchronized.png)
 
 - Expected score after 20 total client requests: `20`
-- Actual score: `[TODO]`
-- What happened: Multiple `Thread` instances called `updateScore()` concurrently without synchronization, reading stale values from `shared_score.txt` and overwriting each other's increments.
+- Actual score: `2`
+- What happened: Multiple `Thread` instances called `updateScore()` concurrently (`A_1..A_10` all read `0` and wrote `1`, then `B_1..B_10` all read `1` and wrote `2`), resulting in `shared_score.txt` ending at `2` instead of `20`.
 
 ---
 
@@ -44,7 +44,7 @@
 ![Java after synchronized](screenshots/java_after_synchronized.png)
 
 - Expected score after 20 total client requests: `20`
-- Actual score: `[TODO: 20]`
+- Actual score: `20`
 - What changed after adding synchronized: Marking `updateScore()` as `static synchronized` acquired the `ScoreServerSync.class` monitor lock, ensuring only one thread at a time read and wrote `shared_score.txt`.
 
 ---
