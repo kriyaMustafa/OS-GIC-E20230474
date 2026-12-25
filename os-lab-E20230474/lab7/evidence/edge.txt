@@ -1,0 +1,3 @@
+Error: missing.txt: not a regular file or missing
+input/forest maple silver.txt: 5
+status=1

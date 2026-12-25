@@ -1,0 +1,13 @@
+=== Plus: directory input ===
+Error: input/folder: not a regular file or missing
+status=1
+=== Challenge: * vs ./* inside input ===
+argument count=3
+<folder>
+<forest maple silver.txt>
+<-ocean.txt>
+-- with ./* --
+argument count=3
+<./folder>
+<./forest maple silver.txt>
+<./-ocean.txt>
