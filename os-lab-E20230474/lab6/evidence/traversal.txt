@@ -1,0 +1,3 @@
+item.txt
+cat: demo/sealed-tiger/item.txt: Permission denied
+inside

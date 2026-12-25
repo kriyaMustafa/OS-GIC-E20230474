@@ -1,0 +1,4 @@
+Symbolic chmod for shared/notice.txt:
+-rw-r----- 640 shared/notice.txt
+Challenge umask 077 subshell:
+-rw------- 600 demo/umask-test.txt

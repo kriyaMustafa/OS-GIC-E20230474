@@ -1,0 +1,4 @@
+drwx------ 700 gic-kriya-mustafa:gic-kriya-mustafa private
+-rw------- 600 gic-kriya-mustafa:gic-kriya-mustafa private/record.txt
+drwxr-x--- 750 gic-kriya-mustafa:gic-kriya-mustafa shared
+-rw-r----- 640 gic-kriya-mustafa:gic-kriya-mustafa shared/notice.txt
