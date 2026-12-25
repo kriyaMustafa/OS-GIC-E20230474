@@ -16,7 +16,7 @@
 
 ![Graph 1](screenshots/task1_graph1.png)
 
-Matched the tool? `[TODO: Yes — confirm after running rag-deadlock.html]`
+Matched the tool? Yes — `rag-deadlock.html` reported **Deadlock detected** with cycle `P0 → R1 → P1 → R2 → P2 → R0 → P0`.
 
 **Graph 2 — my prediction:**
 - **Cycle?** No.
@@ -24,7 +24,7 @@ Matched the tool? `[TODO: Yes — confirm after running rag-deadlock.html]`
 
 ![Graph 2](screenshots/task1_graph2.png)
 
-Matched the tool? `[TODO: Yes — confirm after running rag-deadlock.html]`
+Matched the tool? Yes — `rag-deadlock.html` reported **No deadlock** (no cycle found).
 
 ### Part B
 
@@ -105,7 +105,7 @@ Conclusion: **SAFE — safe sequence = `<P1, P2, P0>`** (`P0` needs `8` of `A` s
 
 ![Safety check](screenshots/task3_safety.png)
 
-Matched the tool? `[TODO: Yes — confirm after running bankers-algorithm.html]`
+Matched the tool? Yes — `bankers-algorithm.html` confirmed **State is SAFE** with sequence `P1 → P2 → P0`.
 
 **Request I predicted GRANTED:** `P1` requests `(1, 0, 2)`
 1. `Request (1, 0, 2) ≤ Need[P1] (1, 2, 2)` → Pass
@@ -128,17 +128,17 @@ Matched the tool? `[TODO: Yes — confirm after running bankers-algorithm.html]`
 **Case 1 (`s1=1, s2=1, s3=1`) — my answer:** **NO** (cannot deadlock).
 Every process acquires semaphores in strictly increasing numeric order (`P1`: `s1 → s2`; `P2`: `s2 → s3`; `P3`: `s1 → s2 → s3`). Because no process ever holds a higher-numbered semaphore while waiting for a lower-numbered one, a circular wait cannot form.
 ![Case 1](screenshots/task4_case1.png)
-Tool confirmed? `[TODO: Yes — confirm after running rag-deadlock.html]`
+Tool confirmed? Yes — `rag-deadlock.html` reported **No deadlock** (no cycle found).
 
 **Case 2 (`s1=1, s2=1, s3=1`, `P3` takes `s2 → s3 → s1`) — my answer:** **YES** (can deadlock).
 Interleaving: `P1` runs `wait(s1)` (holds `s1`), `P3` runs `wait(s2)` and `wait(s3)` (holds `s2, s3`). Then `P1` blocks at `wait(s2)` and `P3` blocks at `wait(s1)`, forming the wait-for cycle `P1 → s2 → P3 → s1 → P1`.
 ![Case 2](screenshots/task4_case2.png)
-Tool confirmed? `[TODO: Yes — confirm after running rag-deadlock.html]`
+Tool confirmed? Yes — `rag-deadlock.html` reported **Deadlock detected** with cycle `P0 → R1 → P2 → R0 → P0`.
 
 **Case 3 (`s1=2, s2=1, s3=1`, same code as Case 2) — my answer:** **NO** (cannot deadlock).
 Because `s1` has **2 instances**, `P3`'s `wait(s1)` no longer blocks even while `P1` holds one unit of `s1`. `P3` acquires the second unit of `s1`, finishes, and releases `s1`, `s3`, and `s2`, unblocking `P1` and `P2`.
 ![Case 3](screenshots/task4_case3.png)
-Tool confirmed? `[TODO: Yes — confirm after running deadlock-detection.html]`
+Tool confirmed? Yes — `deadlock-detection.html` reported **No deadlock (cycle ≠ deadlock)**; the spare instance of `s1` lets `P3` proceed and release its resources.
 
 ---
 
